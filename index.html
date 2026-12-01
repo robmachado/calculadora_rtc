@@ -351,7 +351,8 @@
             <h1>Calculadora de Preços e Impostos</h1>
             <p class="descricao">
                 Comparativo entre o valor do produto em 2026, com ICMS, PIS e COFINS embutidos,
-                e o valor futuro em pedidos e NF-e nos anos de 2027 e 2028, com a entrada da CBS.
+                e o valor futuro em pedidos e NF-e nos anos de 2027 e 2028, com a entrada da IBS/CBS.<br/>
+                Empresa de Regime Lucro Real, ClassTrib = 000001 - sem nenhuma Substituição tributária nos produtos
             </p>
         </div>
     </header>
@@ -404,7 +405,7 @@
                         </h2>
                     </caption>
                     <tbody>
-                        <tr class="base"><th scope="row">Valor Produto em 2026</th><td data-saida="a26.valorProduto" data-formato="moeda"></td></tr>
+                        <tr class="base"><th scope="row">Valor Produto em 2026<br/>(impostos por dentro: ICMS+PIS+COFINS)</th><td data-saida="a26.valorProduto" data-formato="moeda"></td></tr>
                         <tr class="separador"><th scope="row">Valor ICMS (a recolher e declarar)</th><td data-saida="a26.icms" data-formato="detalhe"></td></tr>
                         <tr><th scope="row">Valor PIS (a recolher e declarar)</th><td data-saida="a26.pis" data-formato="detalhe"></td></tr>
                         <tr><th scope="row">Valor COFINS (a recolher e declarar)</th><td data-saida="a26.cofins" data-formato="detalhe"></td></tr>
@@ -428,7 +429,7 @@
                         </h2>
                     </caption>
                     <tbody>
-                        <tr class="base"><th scope="row">Valor Produto (com ICMS)</th><td data-saida="a27.valorProduto" data-formato="moeda"></td></tr>
+                        <tr class="base"><th scope="row">Valor Produto (com ICMS por dentro)</th><td data-saida="a27.valorProduto" data-formato="moeda"></td></tr>
                         <tr class="separador"><th scope="row">Valor ICMS (a recolher e declarar)</th><td data-saida="a27.icms" data-formato="detalhe"></td></tr>
                         <tr class="nulo"><th scope="row">Valor PIS <span class="marca" title="Substituido pela CBS a partir de 2027">ZERADO PELA CBS</span></th><td data-saida="a27.pis" data-formato="detalhe"></td></tr>
                         <tr class="nulo"><th scope="row">Valor COFINS <span class="marca" title="Substituido pela CBS a partir de 2027">ZERADO PELA CBS</span></th><td data-saida="a27.cofins" data-formato="detalhe"></td></tr>
