@@ -388,7 +388,7 @@
                     </div>
                     <div class="campo">
                         <label for="cbs">Alíquota CBS</label>
-                        <div class="entrada"><input id="cbs" name="cbs" type="text" inputmode="decimal" value="11,30" data-casas="2"><span>%</span></div>
+                        <div class="entrada"><input id="cbs" name="cbs" type="text" inputmode="decimal" value="11,20" data-casas="2"><span>%</span></div>
                     </div>
                 </div>
                 <p id="aviso" role="alert"></p>
@@ -406,11 +406,11 @@
                     </caption>
                     <tbody>
                         <tr class="base"><th scope="row">Valor Produto em 2026<br/>(impostos por dentro: ICMS+PIS+COFINS)</th><td data-saida="a26.valorProduto" data-formato="moeda"></td></tr>
-                        <tr class="separador"><th scope="row">Valor ICMS (a recolher e declarar)</th><td data-saida="a26.icms" data-formato="detalhe"></td></tr>
-                        <tr><th scope="row">Valor PIS (a recolher e declarar)</th><td data-saida="a26.pis" data-formato="detalhe"></td></tr>
-                        <tr><th scope="row">Valor COFINS (a recolher e declarar)</th><td data-saida="a26.cofins" data-formato="detalhe"></td></tr>
-                        <tr class="nulo"><th scope="row">Valor IBS <span class="marca" title="Não computado nos totais até 2029">fora do total</span></th><td data-saida="a26.ibsuf" data-formato="detalhe"></td></tr>
-                        <tr class="nulo"><th scope="row">Valor CBS <span class="marca" title="Não computado nos totais até 2027">fora do total</span></th><td data-saida="a26.cbs" data-formato="detalhe"></td></tr>
+                        <tr class="separador"><th scope="row">Valor ICMS</th><td data-saida="a26.icms" data-formato="detalhe"></td></tr>
+                        <tr><th scope="row">Valor PIS</th><td data-saida="a26.pis" data-formato="detalhe"></td></tr>
+                        <tr><th scope="row">Valor COFINS</th><td data-saida="a26.cofins" data-formato="detalhe"></td></tr>
+                        <tr class="nulo"><th scope="row">Valor IBS <i>(alíquota: 0.1%)</i><span class="marca" title="Não computado nos totais até 2029">fora do total</span></th><td data-saida="a26.ibsuf" data-formato="detalhe"></td></tr>
+                        <tr class="nulo"><th scope="row">Valor CBS <i>(alíquota: 0.9%)</i><span class="marca" title="Não computado nos totais até 2027">fora do total</span></th><td data-saida="a26.cbs" data-formato="detalhe"></td></tr>
                         <tr class="total separador" style="color: brown"><th scope="row" style="color: brown">Total Impostos (a pagar ao Fisco)</th><td data-saida="a26.totalImpostos" data-formato="moeda"></td></tr>
                         <tr style="color: brown"><th scope="row" style="color: brown">Impostos % (aparente)</th><td data-saida="a26.percentualAparente" data-formato="percentual"></td></tr>
                         <tr class="total separador" style="color: brown"><th scope="row"  style="color: brown">Impostos % (real)</th><td data-saida="a26.percentualReal" data-formato="percentual"></td></tr>
@@ -430,11 +430,11 @@
                     </caption>
                     <tbody>
                         <tr class="base"><th scope="row">Valor Produto<br/>(com ICMS por dentro)</th><td data-saida="a27.valorProduto" data-formato="moeda"></td></tr>
-                        <tr class="separador"><th scope="row">Valor ICMS (a recolher e declarar)</th><td data-saida="a27.icms" data-formato="detalhe"></td></tr>
+                        <tr class="separador"><th scope="row">Valor ICMS</th><td data-saida="a27.icms" data-formato="detalhe"></td></tr>
                         <tr class="nulo"><th scope="row">Valor PIS <span class="marca" title="Substituido pela CBS a partir de 2027">ZERADO PELA CBS</span></th><td data-saida="a27.pis" data-formato="detalhe"></td></tr>
                         <tr class="nulo"><th scope="row">Valor COFINS <span class="marca" title="Substituido pela CBS a partir de 2027">ZERADO PELA CBS</span></th><td data-saida="a27.cofins" data-formato="detalhe"></td></tr>
-                        <tr class="nulo"><th scope="row">Valor IBS <span class="marca" title="Não computado nos totais até 2029">fora do total</span></th><td data-saida="a27.ibsuf" data-formato="detalhe"></td></tr>
-                        <tr><th scope="row">Valor CBS (a recolher e declarar)</th><td data-saida="a27.cbs" data-formato="detalhe"></td></tr>
+                        <tr><th scope="row">Valor IBS <i>(IBSUF: 0.05% e IBSMun: 0.05%)</i></th><td data-saida="a27.ibsuf" data-formato="detalhe"></td></tr>
+                        <tr><th scope="row">Valor CBS </th><td data-saida="a27.cbs" data-formato="detalhe"></td></tr>
                         <tr class="total separador" style="color: brown"><th scope="row" style="color: brown">Total Impostos (a pagar ao Fisco)</th><td data-saida="a27.totalImpostos" data-formato="moeda"></td></tr>
                         <tr style="color: brown"><th scope="row" style="color: brown">Impostos % (aparente)</th><td data-saida="a27.percentualAparente" data-formato="percentual"></td></tr>
                         <tr class="total separador" style="color: brown"><th scope="row" style="color: brown">Impostos % (real)</th><td data-saida="a27.percentualReal" data-formato="percentual"></td></tr>
@@ -486,8 +486,8 @@
                 icms: valorAtual * icms,
                 pis: valorAtual * pis,
                 cofins: valorAtual * cofins,
-                ibsuf: valorLiquido * ibsuf,
-                cbs: valorLiquido * cbs,
+                ibsuf: valorLiquido * 0.1/100,
+                cbs: valorLiquido * 0.9/100,
             };
             // IBSUF fica fora dos totais até 2029.
             valores.totalImpostos = valores.icms + valores.pis + valores.cofins;
@@ -514,7 +514,7 @@
             valores.percentualAparente = valorProduto ? valores.totalImpostos / valorProduto : 0;
             valores.valorLiquido = valorLiquido;
             valores.percentualReal = valores.valorLiquido ? valores.totalImpostos / valores.valorLiquido : 0;
-            valores.valorAPagar = valorProduto + valores.cbs;
+            valores.valorAPagar = valorProduto + valores.ibsuf + valores.cbs;
             return valores;
         }
 
