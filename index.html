@@ -491,11 +491,12 @@
 
         function calcular2026({ valorAtual, icms, pis, cofins, ibsuf, cbs }) {
             const valorLiquido = valorAtual * (1 - (icms + pis + cofins));
+            const bcpis = valorAtual - (valorAtual * icms/100);
             const valores = {
                 valorProduto: valorAtual,
                 icms: valorAtual * icms,
-                pis: valorAtual * pis,
-                cofins: valorAtual * cofins,
+                pis: bcpis * pis,
+                cofins: bcpis * cofins,
                 ibsuf: valorLiquido * 0.1/100,
                 cbs: valorLiquido * 0.9/100,
             };
